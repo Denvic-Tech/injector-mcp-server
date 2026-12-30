@@ -84,6 +84,40 @@ get_project_import_status(projectName="Контрагенты из SQL", taskId=
 
 Для очистки пользовательских условий передайте `"filters": []`.
 
+## Загрузка регистра из SQL с отметкой прочитанных строк
+
+Для регистров при `readMode="readMark"` («Отмечаем в СУБД все прочитанные строки», в том числе
+по умолчанию) в `keyColumns` указывается набор **всех измерений** регистра — ресурсы и реквизиты
+в ключевые поля не включаются:
+
+```json
+{
+  "name": "Цены номенклатуры из SQL",
+  "targetObject": "РегистрСведений.ЦеныНоменклатуры",
+  "connectionName": "ERP_SQL",
+  "base": "sales",
+  "table": "reg_prices",
+  "schemaName": "dbo",
+  "keyColumns": ["Period", "NomenklaturaGuid", "TipCenGuid"],
+  "readMode": "readMark",
+  "readMark": "ReadDate",
+  "createReadMark": true,
+  "processedMark": "",
+  "timestampField": "",
+  "segmentColumns": [],
+  "excelHeaderRow": null,
+  "kafkaConsumerGroup": "",
+  "busSubsystem": "",
+  "tableParts": [],
+  "fieldMappings": [
+    {"target": "Период", "source": "Period"},
+    {"target": "Номенклатура", "source": "NomenklaturaGuid"},
+    {"target": "ТипЦен", "source": "TipCenGuid"},
+    {"target": "Цена", "source": "Cena"}
+  ]
+}
+```
+
 ## Excel с табличной частью
 
 Для Excel `base` и `table` заполняются именами листа/области по правилам выбранного подключения; `schemaName` можно оставить пустой. `excelHeaderRow` задаёт номер строки заголовков.

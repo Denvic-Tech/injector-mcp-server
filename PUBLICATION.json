@@ -1,7 +1,7 @@
 {
   "product": "Injector 1C MCP and CLI",
   "version": "1.0.0",
-  "sourceCommit": "f2246497ae45426eb6b37fb8d247d6240199776a",
+  "sourceCommit": "33f739d61f331b0800d4754cdda71ca6168a937a",
   "repository": "https://github.com/Denvic-Tech/injector-mcp-server",
   "managedFiles": [
     ".env.example",

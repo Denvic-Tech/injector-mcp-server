@@ -45,6 +45,8 @@ def test_cli_offline_health_version_and_guide(monkeypatch, capsys):
     assert console.main(["--guide"]) == 0
     guide = capsys.readouterr().out
     assert "Типичные ошибки API" in guide
+    assert "Отмечаем в СУБД все прочитанные строки" in guide
+    assert "набор всех измерений" in guide.lower()
 
     with pytest.raises(SystemExit) as exc:
         console.main(["--version"])
