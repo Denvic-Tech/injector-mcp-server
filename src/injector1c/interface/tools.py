@@ -158,7 +158,7 @@ def list_metadata(query: str = "", kind: str = "", limit: int = 100) -> Json:
 @register_tool(annotations=READ)
 @safe_tool
 def describe_object(fullName: str) -> Json:
-    """Описать объект метаданных по полному имени: реквизиты и табличные части с синонимами."""
+    """Описать объект метаданных по полному имени: реквизиты с kind и синонимами, ТЧ, а для регистров — dimensions."""
     return service().describe_object(fullName)
 
 

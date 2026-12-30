@@ -168,5 +168,6 @@ def test_project_building_guide_resource_is_exposed():
     assert "Типичные ошибки API" in content
     assert "Отмечаем в СУБД все прочитанные строки" in content
     assert "набор всех измерений" in content.lower()
+    assert "dimensions" in content
     assert "Отмечаем в СУБД все прочитанные строки" in tools.mcp.instructions
     assert "набор всех измерений" in tools.mcp.instructions.lower()

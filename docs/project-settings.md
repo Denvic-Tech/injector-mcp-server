@@ -33,9 +33,12 @@
 примитивов и перечислений — колонка значения; для периодических и подчинённых регистратору
 регистров учитывайте также системные измерения `Период` и/или `Регистратор`, если они входят
 в состав измерений регистра). Ресурсы, реквизиты, `Активность`, `НомерСтроки` и служебные
-колонки источника (`service`, `ReadDate` и т.п.) в `keyColumns` включать нельзя. Если по ответу
-`describe_object` нельзя однозначно отличить измерения регистра от ресурсов и реквизитов,
-уточните состав измерений по конфигурации или у пользователя до вызова `create_project`.
+колонки источника (`service`, `ReadDate` и т.п.) в `keyColumns` включать нельзя — API 1С
+проверяет это при `create_project` и `update_project` и возвращает `422 VALIDATION_ERROR` при
+нарушении. Полный состав обязательных измерений регистра отдаёт `describe_object` в поле
+`dimensions` (и признак вида поля `attributes[].kind`: `dimension`, `resource`, `attribute`,
+`standard`). Если версия API 1С старше и не отдаёт `dimensions`/`kind`, уточните состав
+измерений по конфигурации или у пользователя до вызова `create_project`.
 
 Для существующего проекта `update_project` принимает блок `reading` с полями `readMode`,
 `readMark`, `processedMark`, `timestampField`, `createReadMark`, `keyColumns` и `filters`.
@@ -144,7 +147,9 @@
   `{"sourceAttribute": "Автор", "role": "guid"}`. Роли: `value`, `guid`, `typeName`
   (полное имя типа составного реквизита), `presentation`, `service` (служебные поля очереди
   выгрузки, например `extr_*`), `expression`;
-- `describe_object` возвращает `synonym` объекта, реквизитов и табличных частей.
+- `describe_object` возвращает `synonym` и `kind` (`standard`, `attribute`, `dimension`,
+  `resource`) для каждого реквизита, табличные части, а для регистров — также массив `dimensions`
+  с полным набором измерений регистра.
 
 Порядок сопоставления: шапка и `tableParts[].name` — по `metadataHint`; реквизиты — по
 `commentHint.sourceAttribute` и роли (для ссылок — поле с ролью `guid`, для перечислений —
